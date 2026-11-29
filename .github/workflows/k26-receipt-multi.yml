@@ -1,0 +1,54 @@
+name: K26 Multihistory Receipts
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/noticer_core/receipt_multi_*.py"
+      - "tests/test_receipt_multi_*.py"
+      - "tools/*receipt_multi*.py"
+      - "studio/src/scripts/receipt-multi-demo.mjs"
+      - ".github/workflows/k26-receipt-multi.yml"
+  pull_request:
+    paths:
+      - "src/noticer_core/receipt_multi_*.py"
+      - "tests/test_receipt_multi_*.py"
+      - "tools/*receipt_multi*.py"
+      - "studio/src/scripts/receipt-multi-demo.mjs"
+      - ".github/workflows/k26-receipt-multi.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k26-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_receipt_multi_*.py
+      - name: Replay each regenerated portable artifact
+        run: |
+          for dir in "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"; do
+            python tools/run_receipt_multi_study.py "$dir/comparison.json"
+            python tools/write_receipt_multi_proof.py "$dir/proof.json"
+            python tools/check_receipt_multi_proof.py "$dir/proof.json" > "$dir/recheck.json"
+          done
+          diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-multihistory-receipt-evidence
+          path: ${{ runner.temp }}/first/*.json
