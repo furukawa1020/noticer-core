@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="215" viewBox="0 0 760 215" role="img" aria-labelledby="title desc">
+<title id="title">Three passing subset tests do not give a common trace</title>
+<desc id="desc">History zero excludes slot zero, one excludes one, and two excludes two. Any two histories share their remaining slot. All three share only silence.</desc>
+<rect width="760" height="215" fill="#f3eee2"/>
+<path d="M28 54H730M28 86H730M28 115H730M28 144H730" stroke="#739182"/>
+<g font-family="sans-serif" font-size="16" fill="#234337">
+<text x="28" y="34" font-size="20" font-weight="bold">A different receipt slot for each passing pair</text>
+<text x="28" y="76">Histories</text><text x="244" y="76">Successful common slot</text>
+<text x="28" y="107">0 and 1</text><text x="244" y="107">2</text>
+<text x="28" y="136">0 and 2</text><text x="244" y="136">1</text>
+<text x="28" y="165">1 and 2</text><text x="244" y="165">0</text>
+<text x="28" y="194" font-weight="bold">0, 1, and 2 together</text><text x="244" y="194" font-weight="bold">None; only silence remains identical.</text>
+</g></svg>
