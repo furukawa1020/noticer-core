@@ -44,6 +44,7 @@ jobs:
         run: |
           for dir in "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"; do
             python tools/run_receipt_multi_study.py "$dir/comparison.json"
+            python tools/receipt_multi_incidence_grid.py "$dir/matrix.json"
             python tools/write_receipt_multi_proof.py "$dir/proof.json"
             python tools/check_receipt_multi_proof.py "$dir/proof.json" > "$dir/recheck.json"
           done

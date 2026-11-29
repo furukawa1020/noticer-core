@@ -9,7 +9,11 @@ export const publicRoutes = Object.freeze([
   },
   {
     file: "receipt-history-observers/index.html",
-    markers: ["SYNTHETIC DEMO ONLY", "zero upper-bound weight", "not a live-network measurement"],
+    markers: [
+      "SYNTHETIC DEMO ONLY", "zero upper-bound weight", "not a live-network measurement",
+      "receipt-history-observers/proof.json", "receipt-history-observers/comparison.json",
+      "receipt-history-observers/matrix.json",
+    ],
   },
   {
     file: "receipt-coalition/index.html",

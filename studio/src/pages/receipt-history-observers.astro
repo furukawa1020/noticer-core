@@ -25,5 +25,12 @@ const base = import.meta.env.BASE_URL;
 </tbody></table>
 <p>Each trace is checked on every history, including histories assigned zero upper-bound weight.</p>
 </section>
+<section class="panel">
+<h2>Recheck the proof</h2>
+<p><a href={`${base}receipt-history-observers/proof.json`} download="proof.json">Download the checked proof</a>.
+<a href={`${base}receipt-history-observers/comparison.json`} download="comparison.json">Download the full comparison</a>.
+<a href={`${base}receipt-history-observers/matrix.json`} download="matrix.json">Download the separate matrix audit</a>.</p>
+<p>Use <code>python tools/check_receipt_multi_proof.py proof.json</code> to recheck the exact value.</p>
+</section>
 <footer>Counts and fractions in a finite synthetic scheduling model, not a live-network measurement.</footer>
 </main></body></html>
