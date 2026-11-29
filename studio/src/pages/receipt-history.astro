@@ -1,0 +1,56 @@
+---
+import "../styles/slot-mix.css";
+import { hierarchy } from "../scripts/receipt-multi-demo.mjs";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shared History | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-tradeoff/`}>Two-history tradeoff</a></nav>
+<header>
+<p class="tag">SYNTHETIC DEMO ONLY</p>
+<h1>Drop one past.<br />Change the answer.</h1>
+<p>Fix the public request. Compare picking separate policies for subsets against one mechanism with the same receipt distribution for every history.</p>
+</header>
+<section class="panel">
+<h2>Choose the readiness pattern</h2>
+<div class="selector">
+<label>Histories <select id="size"><option>3</option><option>4</option><option>5</option></select></label>
+<label>Fixture <select id="fixture">
+<option value="shared_support">Shared partial traces</option>
+<option value="missing_support">No common successful trace</option>
+</select></label>
+</div>
+<div class="split" aria-live="polite">
+<div><h3>Any subset missing one history</h3><p class="big" id="proper">{hierarchy.shared_support[3].all_proper}</p></div>
+<div><h3>All histories together</h3><p class="big" id="full">{hierarchy.shared_support[3].full}</p></div>
+</div>
+<p id="reason">Each receipt slot can be matched, but one history cannot complete at that slot.</p>
+</section>
+<footer>These are independent optimizations, not a failure of transitivity for a fixed mechanism.</footer>
+</main></body></html>
+<script>
+  import { hierarchy } from "../scripts/receipt-multi-demo.mjs";
+  const size = document.querySelector<HTMLSelectElement>("#size");
+  const fixture = document.querySelector<HTMLSelectElement>("#fixture");
+  function update() {
+    const source = fixture?.value === "missing_support" ? "missing_support" : "shared_support";
+    const n = Number(size?.value);
+    if (n !== 3 && n !== 4 && n !== 5) return;
+    const data = hierarchy[source][n];
+    const full = document.getElementById("full");
+    const proper = document.getElementById("proper");
+    const reason = document.getElementById("reason");
+    if (full && proper && reason) {
+      full.textContent = data.full;
+      proper.textContent = data.all_proper;
+      reason.textContent = source === "shared_support"
+        ? "Each receipt slot can be matched, but one history cannot complete at that slot."
+        : "Every successful receipt slot is impossible in at least one history. Silence still matches.";
+    }
+  }
+  size?.addEventListener("change", update);
+  fixture?.addEventListener("change", update);
+</script>
