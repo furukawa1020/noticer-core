@@ -1,0 +1,29 @@
+---
+import "../styles/slot-mix.css";
+import { observers } from "../scripts/receipt-multi-demo.mjs";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Observer Bound | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-history/`}>Try the history subsets</a></nav>
+<header>
+<p class="tag">SYNTHETIC DEMO ONLY</p>
+<h1>More visibility.<br />Less room to hide.</h1>
+<p>Keep the same three histories. Change only what is visible, not the authorized actions or the deadlines.</p>
+</header>
+<section class="panel">
+<h2>Exact shared-distribution value</h2>
+<table><thead><tr><th scope="col">Visible events</th><th scope="col">Worst-history complete delivery</th></tr></thead>
+<tbody>
+<tr><th scope="row">None</th><td>{observers.none}</td></tr>
+<tr><th scope="row">Visible recipient only</th><td>{observers.visible}</td></tr>
+<tr><th scope="row">Visible plus shadow recipient</th><td>{observers.joint}</td></tr>
+<tr><th scope="row">Visible recipient plus failure indicator</th><td>{observers.report_failure}</td></tr>
+</tbody></table>
+<p>Each trace is checked on every history, including histories assigned zero upper-bound weight.</p>
+</section>
+<footer>Counts and fractions in a finite synthetic scheduling model, not a live-network measurement.</footer>
+</main></body></html>
