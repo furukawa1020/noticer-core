@@ -26,6 +26,12 @@ const base = import.meta.env.BASE_URL;
 </div>
 <p id="result">Equal distributions; all deliveries complete in both histories.</p>
 </section>
+<section class="panel"><h2>Recheck the proof</h2>
+<p><a href={`${base}receipt-circulation/proof.json`} download="proof.json">Download the checked certificate</a>.
+<a href={`${base}receipt-circulation/comparison.json`} download="comparison.json">Download all comparison counts</a>.
+<a href={`${base}receipt-circulation/joint-proof.json`} download="joint-proof.json">Download the coalition bound</a>.</p>
+<p>Run <code>python tools/check_receipt_online_proof.py proof.json</code> to verify the exact value.</p>
+</section>
 <footer>All receipts and availability are synthetic. The observer does not get the seed.</footer>
 </main></body></html>
 <script>

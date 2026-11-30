@@ -46,6 +46,8 @@ jobs:
             python tools/run_receipt_online_study.py "$dir/comparison.json"
             python tools/write_receipt_online_proof.py "$dir/proof.json"
             python tools/check_receipt_online_proof.py "$dir/proof.json" > "$dir/recheck.json"
+            python tools/write_receipt_online_proof.py "$dir/joint-proof.json" --joint
+            python tools/check_receipt_online_proof.py "$dir/joint-proof.json" > "$dir/joint-check.json"
           done
           diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
       - uses: actions/upload-artifact@v4
