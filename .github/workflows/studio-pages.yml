@@ -11,6 +11,8 @@ on:
       - "tools/*receipt_limit*.py"
       - "src/noticer_core/receipt_multi_*.py"
       - "tools/*receipt_multi*.py"
+      - "src/noticer_core/receipt_online_*.py"
+      - "tools/*receipt_online*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -68,6 +70,16 @@ jobs:
           python tools/receipt_multi_incidence_grid.py "$output/matrix.json"
           python tools/write_receipt_multi_proof.py "$output/proof.json"
           python tools/check_receipt_multi_proof.py "$output/proof.json"
+      - name: Publish independently checked causal receipt evidence
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/receipt-circulation
+          python tools/run_receipt_online_study.py "$output/comparison.json"
+          python tools/write_receipt_online_proof.py "$output/proof.json"
+          python tools/check_receipt_online_proof.py "$output/proof.json"
+          python tools/write_receipt_online_proof.py "$output/joint-proof.json" --joint
+          python tools/check_receipt_online_proof.py "$output/joint-proof.json"
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs

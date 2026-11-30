@@ -9,7 +9,11 @@ export const publicRoutes = Object.freeze([
   },
   {
     file: "receipt-circulation/index.html",
-    markers: ["SYNTHETIC DEMO ONLY", "Mix both fairly", "observer does not get the seed"],
+    markers: [
+      "SYNTHETIC DEMO ONLY", "Mix both fairly", "observer does not get the seed",
+      "receipt-circulation/proof.json", "receipt-circulation/comparison.json",
+      "receipt-circulation/joint-proof.json",
+    ],
   },
   {
     file: "receipt-history/index.html",
