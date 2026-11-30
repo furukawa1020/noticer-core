@@ -1,0 +1,45 @@
+---
+import "../styles/slot-mix.css";
+import { situations } from "../scripts/receipt-online-demo.mjs";
+const base = import.meta.env.BASE_URL;
+const first = situations.foresight;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Causal Receipts | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-history-observers/`}>Offline multihistory results</a></nav>
+<header>
+<p class="tag">SYNTHETIC DEMO ONLY</p>
+<h1>The future<br />is not an input.</h1>
+<p>Choose a toy release contract and compare guarantees with and without access to future readiness.</p>
+</header>
+<section class="panel">
+<h2>Keep the same authorization and deadlines</h2>
+<label>Case <select id="case">
+<option value="foresight">Hidden future requires a different first send</option>
+<option value="trace_swap">Different traces can balance</option>
+</select></label>
+<table><thead><tr><th scope="col">Constraint</th><th scope="col">Worst-history success</th></tr></thead>
+<tbody aria-live="polite">
+<tr><th scope="row">Offline receipt equality</th><td id="offline">{first.offline}</td></tr>
+<tr><th scope="row">Online, no receipt constraint</th><td id="unrestricted">{first.unrestricted}</td></tr>
+<tr><th scope="row">Online, equal receipt distributions</th><td id="distribution">{first.distribution}</td></tr>
+<tr><th scope="row">Online, every seed matches separately</th><td id="seedwise">{first.seedwise}</td></tr>
+<tr><th scope="row">Online, joint observer</th><td id="joint">{first.joint}</td></tr>
+</tbody></table>
+</section>
+<footer>Finite logic slots, not measured network or device time.</footer>
+</main></body></html>
+<script>
+  import { situations } from "../scripts/receipt-online-demo.mjs";
+  const choice = document.querySelector<HTMLSelectElement>("#case");
+  choice?.addEventListener("change", () => {
+    const key = choice.value === "trace_swap" ? "trace_swap" : "foresight";
+    for (const [id, value] of Object.entries(situations[key])) {
+      const row = document.getElementById(id);
+      if (row) row.textContent = value;
+    }
+  });
+</script>
