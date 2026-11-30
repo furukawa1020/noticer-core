@@ -1,0 +1,46 @@
+---
+import "../styles/slot-mix.css";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Trace Circulation | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-online/`}>Compare causal guarantees</a></nav>
+<header>
+<p class="tag">SYNTHETIC DEMO ONLY</p>
+<h1>Different paths.<br />Same distribution.</h1>
+<p>Each random choice yields different receipt traces. A fair draw makes each receiver-facing histogram identical.</p>
+</header>
+<section class="panel">
+<h2>Choose a seed or average them</h2>
+<label>View <select id="seed">
+<option value="mixed">Mix both fairly</option>
+<option value="0">Seed 1 alone</option>
+<option value="1">Seed 2 alone</option>
+</select></label>
+<div class="split" aria-live="polite">
+<div><h3>History 0</h3><p id="left">Half slot 1, half slot 2</p></div>
+<div><h3>History 1</h3><p id="right">Half slot 1, half slot 2</p></div>
+</div>
+<p id="result">Equal distributions; all deliveries complete in both histories.</p>
+</section>
+<footer>All receipts and availability are synthetic. The observer does not get the seed.</footer>
+</main></body></html>
+<script>
+  import { seeds } from "../scripts/receipt-online-demo.mjs";
+  const selected = document.querySelector<HTMLSelectElement>("#seed");
+  selected?.addEventListener("change", () => {
+    const row = selected.value === "mixed" ? null : seeds[Number(selected.value)];
+    const left = document.getElementById("left");
+    const right = document.getElementById("right");
+    const result = document.getElementById("result");
+    if (!left || !right || !result) return;
+    left.textContent = row?.[0] ?? "Half slot 1, half slot 2";
+    right.textContent = row?.[1] ?? "Half slot 1, half slot 2";
+    result.textContent = row
+      ? "The single seed does not match observed traces."
+      : "Equal distributions; all deliveries complete in both histories.";
+  });
+</script>
