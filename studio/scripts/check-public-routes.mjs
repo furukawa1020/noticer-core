@@ -4,6 +4,14 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "receipt-online/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "equal receipt distributions", "not measured network"],
+  },
+  {
+    file: "receipt-circulation/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "Mix both fairly", "observer does not get the seed"],
+  },
+  {
     file: "receipt-history/index.html",
     markers: ["SYNTHETIC DEMO ONLY", "All histories together", "independent optimizations"],
   },
