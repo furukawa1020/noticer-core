@@ -4,6 +4,14 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "receipt-ternary/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "one common law", "A cutoff is not a zero value"],
+  },
+  {
+    file: "receipt-ternary-proof/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "Weighted upper bound", "not evidence of privacy"],
+  },
+  {
     file: "receipt-online/index.html",
     markers: ["SYNTHETIC DEMO ONLY", "equal receipt distributions", "not measured network"],
   },
