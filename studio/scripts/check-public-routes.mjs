@@ -9,7 +9,11 @@ export const publicRoutes = Object.freeze([
   },
   {
     file: "receipt-ternary-proof/index.html",
-    markers: ["SYNTHETIC DEMO ONLY", "Weighted upper bound", "not evidence of privacy"],
+    markers: [
+      "SYNTHETIC DEMO ONLY", "Weighted upper bound", "not evidence of privacy",
+      "receipt-ternary-proof/proof.json", "receipt-ternary-proof/report.json",
+      "receipt-ternary-proof/joint-offline.json",
+    ],
   },
   {
     file: "receipt-online/index.html",

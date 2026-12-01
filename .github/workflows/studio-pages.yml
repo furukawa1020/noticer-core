@@ -13,6 +13,8 @@ on:
       - "tools/*receipt_multi*.py"
       - "src/noticer_core/receipt_online_*.py"
       - "tools/*receipt_online*.py"
+      - "src/noticer_core/receipt_tri_*.py"
+      - "tools/*receipt_tri*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -80,6 +82,16 @@ jobs:
           python tools/check_receipt_online_proof.py "$output/proof.json"
           python tools/write_receipt_online_proof.py "$output/joint-proof.json" --joint
           python tools/check_receipt_online_proof.py "$output/joint-proof.json"
+      - name: Publish independently verified ternary receipt evidence
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/receipt-ternary-proof
+          python tools/run_receipt_tri_study.py "$output/report.json" --grid
+          python tools/write_receipt_tri_proof.py "$output/proof.json"
+          python tools/check_receipt_tri_proof.py "$output/proof.json"
+          python tools/write_receipt_tri_relaxation.py "$output/joint-offline.json"
+          python tools/check_receipt_multi_proof.py "$output/joint-offline.json"
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
