@@ -1,0 +1,38 @@
+---
+import "../styles/slot-mix.css";
+import { fixtures } from "../scripts/receipt-glue-demo.mjs";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Local plans, one causal law | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-ternary/`}>Three-history direct result</a></nav>
+<header><p class="tag">SYNTHETIC DEMO ONLY</p><h1>Do not enumerate<br />the whole product.</h1>
+<p>Inspect how shared readiness prefixes turn a global decision into constraints on local delivery plans.</p></header>
+<section class="panel"><h2>Choose a fixed fixture</h2>
+<label>Case <select id="case">
+<option value="four">Four histories with identical visible receipts</option>
+<option value="k28">K28, one receiver</option><option value="joint">K28, coalition</option>
+<option value="three">Three histories with identical visible receipts</option>
+</select></label>
+<table><thead><tr><th scope="col">Quantity</th><th scope="col">Result</th></tr></thead><tbody aria-live="polite">
+<tr><th scope="row">Verified optimum</th><td id="rate">{fixtures.four.rate}</td></tr>
+<tr><th scope="row">Local legal plans scanned</th><td id="local">{fixtures.four.local}</td></tr>
+<tr><th scope="row">Raw product size, not constructed</th><td id="product">688,747,536</td></tr>
+<tr><th scope="row">Local LP columns</th><td id="columns">{fixtures.four.columns}</td></tr>
+</tbody></table>
+</section><footer>Candidate counts are not a speedup ratio or a live-network measurement.</footer>
+</main></body></html>
+<script>
+  import { fixtures } from "../scripts/receipt-glue-demo.mjs";
+  const select = document.querySelector<HTMLSelectElement>("#case");
+  const format = new Intl.NumberFormat("en-US");
+  select?.addEventListener("change", () => {
+    const key = select.value as keyof typeof fixtures;
+    if (!Object.hasOwn(fixtures, key)) return;
+    for (const [id, value] of Object.entries(fixtures[key])) {
+      const out = document.getElementById(id);
+      if (out) out.textContent = typeof value === "number" ? format.format(value) : value;
+    }
+  });
+</script>
