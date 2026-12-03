@@ -13,5 +13,13 @@ const base = import.meta.env.BASE_URL;
 <div><h2>All four histories</h2><p class="big">3/4</p><p>Every first send rules out timely completion on one history.</p></div>
 </div></section>
 <section class="panel"><h2>Direct coalition certificate</h2><p>K28's separate coalition case now verifies an exact 0 using local checks.</p></section>
+<section class="panel"><h2>Recheck the evidence</h2>
+<p><a href={`${base}receipt-gluing-proof/four.json`} download="four.json">Four-history proof</a>.
+<a href={`${base}receipt-gluing-proof/joint.json`} download="joint.json">Direct coalition proof</a>.
+<a href={`${base}receipt-gluing-proof/report.json`} download="report.json">Fixed comparison counts</a>.</p>
+<p><a href={`${base}receipt-gluing-proof/eight.json`} download="eight.json">Eight-history proof</a>.
+<a href={`${base}receipt-gluing-proof/stress.json`} download="stress.json">All stress cases, including the cutoff</a>.</p>
+<p>Use <code>python tools/check_receipt_glue_proof.py four.json</code> to recheck without the optimizer.</p>
+</section>
 <footer>Computed bounds for bounded artificial slots, not real-system privacy guarantees.</footer>
 </main></body></html>

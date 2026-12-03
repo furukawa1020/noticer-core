@@ -9,7 +9,12 @@ export const publicRoutes = Object.freeze([
   },
   {
     file: "receipt-gluing-proof/index.html",
-    markers: ["SYNTHETIC DEMO ONLY", "All four histories", "Direct coalition certificate"],
+    markers: [
+      "SYNTHETIC DEMO ONLY", "All four histories", "Direct coalition certificate",
+      "receipt-gluing-proof/four.json", "receipt-gluing-proof/joint.json",
+      "receipt-gluing-proof/report.json", "receipt-gluing-proof/eight.json",
+      "receipt-gluing-proof/stress.json",
+    ],
   },
   {
     file: "receipt-ternary/index.html",

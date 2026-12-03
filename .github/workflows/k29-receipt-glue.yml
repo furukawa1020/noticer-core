@@ -48,6 +48,8 @@ jobs:
             python tools/check_receipt_glue_proof.py "$dir/four.json" > "$dir/four-check.json"
             python tools/write_receipt_glue_proof.py "$dir/joint.json" --joint
             python tools/check_receipt_glue_proof.py "$dir/joint.json" > "$dir/joint-check.json"
+            python tools/run_receipt_glue_stress.py "$dir/stress.json" --proof "$dir/eight.json"
+            python tools/check_receipt_glue_proof.py "$dir/eight.json" > "$dir/eight-check.json"
           done
           diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
       - uses: actions/upload-artifact@v4
