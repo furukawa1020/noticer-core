@@ -15,6 +15,8 @@ on:
       - "tools/*receipt_online*.py"
       - "src/noticer_core/receipt_tri_*.py"
       - "tools/*receipt_tri*.py"
+      - "src/noticer_core/receipt_glue_*.py"
+      - "tools/*receipt_glue*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -92,6 +94,18 @@ jobs:
           python tools/check_receipt_tri_proof.py "$output/proof.json"
           python tools/write_receipt_tri_relaxation.py "$output/joint-offline.json"
           python tools/check_receipt_multi_proof.py "$output/joint-offline.json"
+      - name: Publish independently checked local-plan evidence
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/receipt-gluing-proof
+          python tools/run_receipt_glue_study.py "$output/report.json" --grid
+          python tools/write_receipt_glue_proof.py "$output/four.json"
+          python tools/check_receipt_glue_proof.py "$output/four.json"
+          python tools/write_receipt_glue_proof.py "$output/joint.json" --joint
+          python tools/check_receipt_glue_proof.py "$output/joint.json"
+          python tools/run_receipt_glue_stress.py "$output/stress.json" --proof "$output/eight.json"
+          python tools/check_receipt_glue_proof.py "$output/eight.json"
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
