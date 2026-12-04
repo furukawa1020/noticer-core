@@ -17,6 +17,8 @@ on:
       - "tools/*receipt_tri*.py"
       - "src/noticer_core/receipt_glue_*.py"
       - "tools/*receipt_glue*.py"
+      - "src/noticer_core/receipt_sparse_*.py"
+      - "tools/*receipt_sparse*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -106,6 +108,16 @@ jobs:
           python tools/check_receipt_glue_proof.py "$output/joint.json"
           python tools/run_receipt_glue_stress.py "$output/stress.json" --proof "$output/eight.json"
           python tools/check_receipt_glue_proof.py "$output/eight.json"
+      - name: Generate and independently check K30 synthetic evidence
+        working-directory: .
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/receipt-sparse-proof
+          python tools/run_receipt_sparse_study.py "$output/report.json" --grid --proof "$output/extension.json" --priced-proof "$output/priced.json"
+          python tools/check_receipt_sparse_extension.py "$output/extension.json"
+          python tools/check_receipt_glue_proof.py "$output/priced.json"
+          node studio/scripts/check-receipt-sparse-data.mjs "$output/report.json"
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
