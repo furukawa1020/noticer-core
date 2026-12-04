@@ -4,6 +4,18 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "receipt-sparse/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "Full candidate columns", "Fewer columns are not a runtime speedup"],
+  },
+  {
+    file: "receipt-sparse-proof/index.html",
+    markers: [
+      "SYNTHETIC DEMO ONLY", "Eight attain it", "A cutoff is not a zero value",
+      "receipt-sparse-proof/report.json", "receipt-sparse-proof/extension.json",
+      "receipt-sparse-proof/priced.json",
+    ],
+  },
+  {
     file: "receipt-gluing/index.html",
     markers: ["SYNTHETIC DEMO ONLY", "Raw product size, not constructed", "not a speedup ratio"],
   },
