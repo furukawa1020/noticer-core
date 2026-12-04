@@ -1,0 +1,37 @@
+---
+import "../styles/slot-mix.css";
+import { sparseCases } from "../scripts/receipt-sparse-demo.mjs";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Smaller optimization, complete evidence | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-gluing/`}>Local-plan model</a> / <a href={`${base}receipt-sparse-proof/report.json`}>Download the comparison report</a></nav>
+<header><p class="tag">SYNTHETIC DEMO ONLY</p><h1>Keep the bound.<br />Shrink the optimization.</h1>
+<p>Change when an action opportunity appears. All three cases use column generation. The hardest registered case also has a separate history-extension certificate.</p></header>
+<section class="panel"><h2>Choose an eight-history case</h2>
+<label>Disclosure <select id="case">
+<option value="early">Early, slot 1</option><option value="middle">Middle, slot 2</option><option value="late">Late, slot 3</option>
+</select></label>
+<table><thead><tr><th scope="col">Quantity</th><th scope="col">Result</th></tr></thead><tbody aria-live="polite">
+<tr><th scope="row">Full candidate columns</th><td id="all">{sparseCases.early.all}</td></tr>
+<tr><th scope="row">Peak columns in one solve</th><td id="active">{sparseCases.early.active}</td></tr>
+<tr><th scope="row">Restricted solves</th><td id="rounds">{sparseCases.early.rounds}</td></tr>
+<tr><th scope="row">Evidence method</th><td id="method">{sparseCases.early.method}</td></tr>
+<tr><th scope="row">Exact optimum</th><td id="value">{sparseCases.early.value}</td></tr>
+<tr><th scope="row">Evidence status</th><td id="status">{sparseCases.early.status}</td></tr>
+</tbody></table>
+</section><footer>Fewer columns are not a runtime speedup. The display does not measure live-system privacy.</footer>
+</main></body></html>
+<script>
+  import { sparseCases } from "../scripts/receipt-sparse-demo.mjs";
+  const select = document.querySelector<HTMLSelectElement>("#case");
+  select?.addEventListener("change", () => {
+    const key = select.value as keyof typeof sparseCases;
+    if (!Object.hasOwn(sparseCases, key)) return;
+    for (const [name, value] of Object.entries(sparseCases[key])) {
+      const out = document.getElementById(name);
+      if (out) out.textContent = value === null ? "Not reported by this method" : String(value);
+    }
+  });
+</script>
