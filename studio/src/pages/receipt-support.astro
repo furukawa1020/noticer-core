@@ -1,0 +1,51 @@
+---
+import "../styles/slot-mix.css";
+const base = import.meta.env.BASE_URL;
+const indices = [0, 1, 2, 3, 4, 5, 6, 7];
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Which histories actually force the bound? | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-sparse/`}>History-extension evidence</a> / <a href={`${base}receipt-support-proof/report.json`}>Download exact subset results</a></nav>
+<header><p class="tag">SYNTHETIC DEMO ONLY</p><h1>Remove a history.<br />Does the bound survive?</h1>
+<p>Choose the histories and the observer. Two histories of the same blocker type need not strengthen an upper bound.</p></header>
+<section class="panel"><h2>Test an eight-history subset</h2>
+<label for="observer">Observer</label>
+<select id="observer"><option value="visible">Visible recipient</option><option value="joint">Joint recipients</option></select>
+<fieldset id="choices"><legend>Included histories</legend>
+{indices.map(i => <label><input type="checkbox" data-history={i} checked /> H{i + 1} (type {i % 4 + 1}) </label>)}
+</fieldset>
+<p><button type="button" id="core">Show a minimal core</button> <button type="button" id="reset">Select all</button></p>
+<table><tbody aria-live="polite">
+<tr><th scope="row">Covered blocker types</th><td id="types">1, 2, 3, 4</td></tr>
+<tr><th scope="row">Exact worst-case delivery</th><td id="value">3/4</td></tr>
+<tr><th scope="row">Upper bound status</th><td id="bound">Same bound as all eight histories</td></tr>
+</tbody></table>
+</section><footer>This is a fixed finite model and not a live-system measurement.</footer>
+</main></body></html>
+<script>
+  import { findCore, fullMask, inspectSupport } from "../scripts/receipt-support-demo.mjs";
+  const observer = document.querySelector<HTMLSelectElement>("#observer");
+  const choices = [...document.querySelectorAll<HTMLInputElement>("#choices input[data-history]")];
+  const types = document.getElementById("types");
+  const value = document.getElementById("value");
+  const bound = document.getElementById("bound");
+  function show() {
+    if (!observer || !types || !value || !bound) return;
+    const mask = choices.reduce((bits, item) => item.checked ? bits | (1 << Number(item.dataset.history)) : bits, 0);
+    const view = inspectSupport(mask, observer.value);
+    types.textContent = view ? view.types.map((t) => t + 1).join(", ") : "None";
+    value.textContent = view?.value ?? "Not evaluated";
+    bound.textContent = view ? (view.tight ? "Same bound as all eight histories" : "A weaker bound")
+      : "Select at least one history";
+  }
+  function selectMask(mask: number | null) {
+    if (mask === null) return;
+    for (const item of choices) item.checked = Boolean(mask & (1 << Number(item.dataset.history)));
+    show();
+  }
+  observer?.addEventListener("change", show);
+  document.getElementById("choices")?.addEventListener("change", show);
+  document.getElementById("core")?.addEventListener("click", () => selectMask(findCore(observer?.value)));
+  document.getElementById("reset")?.addEventListener("click", () => selectMask(fullMask));
+</script>
