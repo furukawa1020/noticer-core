@@ -1,0 +1,66 @@
+name: K31 Minimal Receipt Support
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/noticer_core/receipt_support_*.py"
+      - "src/noticer_core/receipt_sparse_fixture.py"
+      - "src/noticer_core/receipt_glue_*.py"
+      - "src/noticer_core/receipt_multi_*.py"
+      - "src/noticer_core/receipt_limit_*.py"
+      - "tests/test_receipt_support_*.py"
+      - "tools/*receipt_support*.py"
+      - "studio/src/scripts/receipt-support-demo*.mjs"
+      - "studio/scripts/check-receipt-support-data.mjs"
+      - ".github/workflows/k31-receipt-support.yml"
+  pull_request:
+    paths:
+      - "src/noticer_core/receipt_support_*.py"
+      - "src/noticer_core/receipt_sparse_fixture.py"
+      - "src/noticer_core/receipt_glue_*.py"
+      - "src/noticer_core/receipt_multi_*.py"
+      - "src/noticer_core/receipt_limit_*.py"
+      - "tests/test_receipt_support_*.py"
+      - "tools/*receipt_support*.py"
+      - "studio/src/scripts/receipt-support-demo*.mjs"
+      - "studio/scripts/check-receipt-support-data.mjs"
+      - ".github/workflows/k31-receipt-support.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: k31-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_receipt_support_*.py
+      - run: node --test studio/src/scripts/receipt-support-demo.test.mjs
+      - name: Generate and independently verify deterministic evidence
+        run: |
+          for dir in "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"; do
+            python tools/run_receipt_support_study.py "$dir"
+            python tools/check_receipt_support.py "$dir/visible.json" > "$dir/visible-check.json"
+            python tools/check_receipt_support.py "$dir/joint.json" > "$dir/joint-check.json"
+            node studio/scripts/check-receipt-support-data.mjs "$dir/report.json"
+          done
+          diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-minimal-receipt-support
+          path: ${{ runner.temp }}/first/*.json
