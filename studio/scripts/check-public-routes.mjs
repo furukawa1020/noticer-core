@@ -4,6 +4,18 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "receipt-support/index.html",
+    markers: ["SYNTHETIC DEMO ONLY", "Show a minimal core", "receipt-support-proof/report.json"],
+  },
+  {
+    file: "receipt-support-proof/index.html",
+    markers: [
+      "SYNTHETIC DEMO ONLY", "First differing receipt", "not evidence of coalition-only leakage",
+      "receipt-support-proof/report.json", "receipt-support-proof/visible.json",
+      "receipt-support-proof/joint.json",
+    ],
+  },
+  {
     file: "receipt-sparse/index.html",
     markers: ["SYNTHETIC DEMO ONLY", "Full candidate columns", "Fewer columns are not a runtime speedup"],
   },
