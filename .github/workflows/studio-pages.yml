@@ -19,6 +19,8 @@ on:
       - "tools/*receipt_glue*.py"
       - "src/noticer_core/receipt_sparse_*.py"
       - "tools/*receipt_sparse*.py"
+      - "src/noticer_core/receipt_support_*.py"
+      - "tools/*receipt_support*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -118,6 +120,16 @@ jobs:
           python tools/check_receipt_sparse_extension.py "$output/extension.json"
           python tools/check_receipt_glue_proof.py "$output/priced.json"
           node studio/scripts/check-receipt-sparse-data.mjs "$output/report.json"
+      - name: Verify and publish K31 minimal receipt evidence
+        working-directory: .
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/receipt-support-proof
+          python tools/run_receipt_support_study.py "$output"
+          python tools/check_receipt_support.py "$output/visible.json"
+          python tools/check_receipt_support.py "$output/joint.json"
+          node studio/scripts/check-receipt-support-data.mjs "$output/report.json"
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
