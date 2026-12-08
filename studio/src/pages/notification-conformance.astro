@@ -1,0 +1,44 @@
+---
+import "../styles/slot-mix.css";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Local HTTP notification conformance | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}receipt-support/`}>Finite-model history support</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Same reminder.<br />Different delivery records.</h1>
+<p>Two actual loopback HTTP endpoints store the same approved reminder. Choose a policy and inspect how many pairs have equal application logs and how many worlds deliver on time.</p></header>
+<section class="panel"><h2>Compare every registered policy</h2>
+<label for="policy">Policy</label>
+<select id="policy">
+  <option value="immediate">Send when ready</option>
+  <option value="reserve-0">Deadline only</option>
+  <option value="reserve-1">Reserve one retry slot</option>
+  <option value="reserve-2">Reserve two retry slots</option>
+  <option value="public-window">Public window</option>
+</select>
+<p id="result" aria-live="polite">Loading experiment report.</p>
+<p><a href="./report.json">Download all local observations and counts</a></p>
+</section><footer>Logical slots, not wall-clock traffic. Body bytes exclude HTTP headers and network overhead. A tied baseline is not a win.</footer>
+</main></body></html>
+<script>
+  const selector = document.querySelector<HTMLSelectElement>("#policy");
+  const result = document.getElementById("result");
+  fetch("./report.json", { cache: "no-cache" }).then(async response => {
+    if (!response.ok) throw new Error("Evidence report unavailable");
+    const report = await response.json();
+    if (report.schema !== "local-notification-conformance.v1" || report.synthetic_inputs !== true) {
+      throw new Error("Unexpected evidence schema");
+    }
+    const data = report.summary;
+    function render() {
+      if (!selector || !result) return;
+      const row = data.policies[selector.value];
+      result.textContent = row ? `Equal joint logs: ${row.equal_joint_pairs}/${data.pairs_per_policy}. Both delivered: ${row.complete_worlds}/${data.worlds_per_policy}. Request and response body bytes: ${row.request_response_body_bytes}.` : "No evidence for this policy.";
+    }
+    selector?.addEventListener("change", render);
+    render();
+  }).catch(() => {
+    if (result) result.textContent = "No verified report is available. No results are displayed.";
+  });
+</script>
