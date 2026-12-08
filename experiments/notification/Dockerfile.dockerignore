@@ -1,0 +1,7 @@
+**
+!src/
+!src/noticer_core/
+!src/noticer_core/**
+!tools/
+!tools/run_notification_study.py
+**/__pycache__/
