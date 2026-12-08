@@ -21,6 +21,8 @@ on:
       - "tools/*receipt_sparse*.py"
       - "src/noticer_core/receipt_support_*.py"
       - "tools/*receipt_support*.py"
+      - "src/noticer_core/notification_*.py"
+      - "tools/*notification*.py"
       - ".github/workflows/studio-pages.yml"
   workflow_dispatch:
 
@@ -130,6 +132,20 @@ jobs:
           python tools/check_receipt_support.py "$output/visible.json"
           python tools/check_receipt_support.py "$output/joint.json"
           node studio/scripts/check-receipt-support-data.mjs "$output/report.json"
+      - name: Reconcile the local HTTP notification report
+        working-directory: .
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/notification-conformance/report.json
+          python tools/run_notification_study.py "$output"
+          python tools/check_notification_study.py "$output"
+          if [ -f tools/check_notification_extensions.py ]; then
+            output=studio/dist/notification-conformance
+            python tools/run_notification_capacity.py "$output/shared.json"
+            python tools/run_notification_correlation.py "$output/correlation.json"
+            python tools/check_notification_extensions.py "$output/shared.json" "$output/correlation.json"
+          fi
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
