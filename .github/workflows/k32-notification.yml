@@ -1,0 +1,43 @@
+name: K32 Loopback Notifications
+
+on:
+  pull_request:
+    paths:
+      - "src/noticer_core/notification_*.py"
+      - "tests/test_notification_*.py"
+      - "tools/*notification_study.py"
+      - ".github/workflows/k32-notification.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/noticer_core/notification_*.py"
+      - "tests/test_notification_*.py"
+      - "tools/*notification_study.py"
+      - ".github/workflows/k32-notification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_notification_*.py
+      - name: Repeat experiments and reconcile observations
+        run: |
+          python tools/run_notification_study.py "$RUNNER_TEMP/first.json"
+          python tools/run_notification_study.py "$RUNNER_TEMP/second.json"
+          python tools/check_notification_study.py "$RUNNER_TEMP/first.json"
+          cmp "$RUNNER_TEMP/first.json" "$RUNNER_TEMP/second.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k32-loopback-notification-report
+          path: ${{ runner.temp }}/first.json
