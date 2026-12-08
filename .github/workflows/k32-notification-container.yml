@@ -1,0 +1,35 @@
+name: K32 Notification Container
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "experiments/notification/**"
+      - ".github/workflows/k32-notification-container.yml"
+      - "src/noticer_core/notification_*.py"
+      - "tools/run_notification_study.py"
+
+permissions:
+  contents: read
+
+jobs:
+  isolated:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare no-network container evidence with native evidence
+        run: |
+          docker build -f experiments/notification/Dockerfile -t noticer-k32-notification .
+          sandbox="$(docker create --network none noticer-k32-notification /tmp/report.json)"
+          trap 'docker rm "$sandbox" >/dev/null' EXIT
+          docker start -a "$sandbox"
+          docker cp "$sandbox:/tmp/report.json" "$RUNNER_TEMP/container.json"
+          python tools/run_notification_study.py "$RUNNER_TEMP/native.json"
+          cmp "$RUNNER_TEMP/native.json" "$RUNNER_TEMP/container.json"
+          python tools/check_notification_study.py "$RUNNER_TEMP/container.json"
