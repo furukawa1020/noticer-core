@@ -1,0 +1,39 @@
+name: K32 Notification Extensions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/noticer_core/notification_*.py"
+      - "tools/*notification_capacity.py"
+      - "tools/*notification_correlation.py"
+      - "tools/check_notification_extensions.py"
+      - ".github/workflows/k32-notification-extensions.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Compare independent local executions
+        run: |
+          for run in first second; do
+            output="$RUNNER_TEMP/$run"
+            python tools/run_notification_capacity.py "$output/shared.json"
+            python tools/run_notification_correlation.py "$output/correlation.json"
+            python tools/check_notification_extensions.py "$output/shared.json" "$output/correlation.json"
+          done
+          diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k32-capacity-and-correlation
+          path: ${{ runner.temp }}/first/*.json
