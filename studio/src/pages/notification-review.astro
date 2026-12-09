@@ -1,0 +1,110 @@
+---
+import "../styles/slot-mix.css";
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inspect synthetic notification evidence | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}notification-evidence/`}>Return to the evidence index</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Same output?<br />Same delivery?</h1>
+<p>Inspect both worlds at the first difference, then compare actual completion. Matching records and meeting the deadline are separate outcomes.</p></header>
+<p id="bundle-state" role="status" data-root={`${base}notification-conformance/`}>Checking release bytes and observation counts.</p>
+<section id="review" class="panel" hidden><h2>Paired application records</h2>
+<p><label for="review-policy">Send policy</label> <select id="review-policy"></select>
+<label for="review-case">Synthetic fault case</label> <select id="review-case"></select></p>
+<p id="review-total" aria-live="polite"></p>
+<table><thead><tr><th>Receiver</th><th>Earlier readiness</th><th>Later readiness</th><th>First difference</th></tr></thead>
+<tbody id="review-lanes"></tbody></table>
+<p id="review-outcome"></p><p><a id="review-excerpt" download="notification-observation.json">Download this comparison</a></p></section>
+<section id="other-evidence" class="panel" hidden><h2>Separate comparisons and controls</h2>
+<p id="review-capacity"></p><p id="review-calibration"></p>
+<ul id="review-files"></ul></section>
+<footer>Byte reconciliation is not a signature or a real deployment guarantee. The calibration is deliberately constructed.</footer>
+</main></body></html>
+<script>
+  import { loadReview } from "../scripts/notification-review-model.mjs";
+  import { firstStored } from "../scripts/notification-receipt-state.mjs";
+  import { publicExcerpt } from "../scripts/notification-review-export.mjs";
+  import { selection, selectionSearch } from "../scripts/notification-review-selection.mjs";
+  const state = document.getElementById("bundle-state");
+  const root = state?.dataset.root;
+  if (root) {
+    const base = new URL(root, document.baseURI);
+    loadReview(base).then(data => {
+      const select = document.querySelector<HTMLSelectElement>("#review-policy");
+      const cases = document.querySelector<HTMLSelectElement>("#review-case");
+      const rows = document.getElementById("review-lanes");
+      const total = document.getElementById("review-total");
+      const outcome = document.getElementById("review-outcome");
+      if (!select || !cases || !rows || !total || !outcome) return;
+      for (const policy of data.delivery) for (const item of policy.cases) {
+        for (const world of item.worlds) for (const lane of world) {
+          if (firstStored(lane.events) !== lane.delivered) throw new Error("Stored-delivery mismatch");
+        }
+      }
+      const option = (name: string) => new Option(name, name);
+      const event = (item: number[] | null) => item ? `slot ${item[0]} / HTTP ${item[1]}` : "no event";
+      const trail = (items: number[][]) => items.map(event).join("; ") || "no events";
+      select.replaceChildren(...data.delivery.map(policy => option(policy.policy)));
+      cases.replaceChildren(...data.delivery[0].cases.map(item => option(item.trial)));
+      const initial = selection(location.search);
+      select.selectedIndex = initial.policy;
+      cases.selectedIndex = initial.trial;
+      let download: string | null = null;
+      const render = () => {
+        const policy = data.delivery[select.selectedIndex];
+        const item = policy.cases[cases.selectedIndex];
+        total.textContent = `${policy.equals}/${policy.cases.length} equal pairs; ${policy.complete}/${policy.cases.length * 2} complete worlds.`;
+        rows.replaceChildren(...item.worlds[0].map((lane: { receiver: string; events: number[][] }, index: number) => {
+          const right = item.worlds[1][index];
+          const diff = item.differences[index];
+          const tr = document.createElement("tr");
+          for (const value of [
+            lane.receiver, trail(lane.events), trail(right.events),
+            diff ? `${event(diff.left)} vs. ${event(diff.right)}` : "Same observed events",
+          ]) {
+            const td = document.createElement("td");
+            td.textContent = value;
+            tr.append(td);
+          }
+          return tr;
+        }));
+        outcome.textContent = `Both recipients stored the notice: earlier ${item.done[0] ? "yes" : "no"}, later ${item.done[1] ? "yes" : "no"}.`;
+        const excerpt = document.querySelector<HTMLAnchorElement>("#review-excerpt");
+        if (download) URL.revokeObjectURL(download);
+        download = URL.createObjectURL(new Blob([publicExcerpt(policy.policy, item)], {
+          type: "application/json",
+        }));
+        if (excerpt) excerpt.href = download;
+      };
+      const change = () => {
+        const current = data.delivery[select.selectedIndex];
+        const search = selectionSearch(current.policy, current.cases[cases.selectedIndex].trial);
+        history.replaceState(null, "", "?" + search);
+        render();
+      };
+      select.addEventListener("change", change);
+      cases.addEventListener("change", change);
+      window.addEventListener("pagehide", () => { if (download) URL.revokeObjectURL(download); });
+      render();
+      document.getElementById("review")?.removeAttribute("hidden");
+      const capacity = document.getElementById("review-capacity");
+      const calibration = document.getElementById("review-calibration");
+      const files = document.getElementById("review-files");
+      if (capacity) capacity.textContent = `Capacity grid: ${data.capacity.complete}/${data.capacity.total} allow both deliveries; scarcity-first matched ${data.capacity.scarce}/${data.capacity.total} optima.`;
+      if (calibration) calibration.textContent = `Calibration only, exact TV: primary ${data.calibration.primary}, secondary ${data.calibration.secondary}, joint ${data.calibration.joint}.`;
+      if (files) for (const file of data.files) {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = new URL(file.name, base).href;
+        link.textContent = `${file.role} (${file.bytes} bytes)`;
+        li.append(link);
+        files.append(li);
+      }
+      document.getElementById("other-evidence")?.removeAttribute("hidden");
+      if (state) state.textContent = "Three synthetic reports match their manifest and counts.";
+    }).catch(() => {
+      if (state) state.textContent = "No display: the evidence could not be reconciled.";
+    });
+  }
+</script>
