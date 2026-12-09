@@ -1,0 +1,53 @@
+name: K33 Notification Evidence Review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/noticer_core/notification_release_*.py"
+      - "tools/notification_release.py"
+      - "studio/src/scripts/notification-*.mjs"
+      - "studio/scripts/check-notification-release.mjs"
+      - ".github/workflows/k33-notification-review.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notification-release-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      PYTHONPATH: src
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q tests/test_notification_release_*.py
+      - run: node --test studio/src/scripts/notification-{bundle,review,receipt-state,review-selection,review-export,review-delivery,review-capacity,source}.test.mjs
+      - name: Assemble and reconcile the same bytes in Python and Node
+        run: |
+          output="$RUNNER_TEMP/notification"
+          python tools/run_notification_study.py "$output/report.json"
+          python tools/run_notification_capacity.py "$output/shared.json"
+          python tools/run_notification_correlation.py "$output/correlation.json"
+          python tools/check_notification_study.py "$output/report.json"
+          python tools/check_notification_extensions.py "$output/shared.json" "$output/correlation.json"
+          python tools/notification_release.py build "$output"
+          cp "$output/manifest.json" "$RUNNER_TEMP/first-manifest.json"
+          python tools/notification_release.py build "$output"
+          cmp "$RUNNER_TEMP/first-manifest.json" "$output/manifest.json"
+          node studio/scripts/check-notification-release.mjs "$output"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: notification-public-evidence
+          path: ${{ runner.temp }}/notification/*.json
