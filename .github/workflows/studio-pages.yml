@@ -146,6 +146,17 @@ jobs:
             python tools/run_notification_correlation.py "$output/correlation.json"
             python tools/check_notification_extensions.py "$output/shared.json" "$output/correlation.json"
           fi
+      - name: Bind and reconcile the synthetic notification release
+        working-directory: .
+        env:
+          PYTHONPATH: src
+        run: |
+          output=studio/dist/notification-conformance
+          python tools/notification_release.py build "$output"
+          node studio/scripts/check-notification-release.mjs "$output"
+          if grep -q 'notification-review/' studio/dist/notification-evidence/index.html; then
+            node studio/scripts/check-notification-review-links.mjs studio/dist
+          fi
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
