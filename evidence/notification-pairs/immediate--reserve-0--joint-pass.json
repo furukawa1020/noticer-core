@@ -1,0 +1,15 @@
+{
+    "left":  "immediate",
+    "right":  "reserve-0",
+    "criterion":  "joint-pass",
+    "both":  0,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+                       "healthy",
+                       "early-unavailable",
+                       "unconfirmed-store"
+                   ],
+    "neither":  3
+}
