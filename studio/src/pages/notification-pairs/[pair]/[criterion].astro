@@ -1,0 +1,35 @@
+---
+import "../../../styles/slot-mix.css";
+import { caseCatalog } from "../../../scripts/notification-case-catalog.mjs";
+import { CRITERION_LABELS, RESULT_LABELS } from "../../../scripts/notification-pair-criteria.mjs";
+import { pairedMatrix } from "../../../scripts/notification-pair-matrix.mjs";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (() => {
+  const data = import.meta.glob("../../../data/notification-cases/*.json", { eager: true, import: "default" });
+  return pairedMatrix(caseCatalog(Object.values(data))).map((review) => ({
+    params: { pair: review.pair, criterion: review.criterion }, props: { review },
+  }));
+}) satisfies GetStaticPaths;
+
+const { review } = Astro.props;
+const criteria = CRITERION_LABELS as Record<string, string>;
+const labels = RESULT_LABELS as Record<string, string>;
+const title = review.left + " vs. " + review.right;
+const cases = "../../../notification-cases/";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title} | Paired notification review</title></head>
+<body><main class="slot-mix" data-review={review.key}>
+<nav><a href="../../">Back to paired outcomes</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>{title}</h1><p>Criterion: {criteria[review.criterion]}</p></header>
+<section class="panel"><h2>One row per shared condition</h2>
+<table><thead><tr><th scope="col">Condition</th><th scope="col">Outcome</th><th scope="col">Source observations</th></tr></thead>
+<tbody>{review.conditions.map(({ trial, result }) => <tr data-condition={trial + ":" + result}>
+<th scope="row">{trial}</th><td>{labels[result]}</td><td>
+<a href={cases + review.left + "/" + trial + "/"}>{review.left}</a>{" / "}
+<a href={cases + review.right + "/" + trial + "/"}>{review.right}</a>
+</td></tr>)}</tbody></table></section>
+<footer>A passing row describes only these synthetic histories under their registered observation and deadline rules.</footer>
+</main></body></html>

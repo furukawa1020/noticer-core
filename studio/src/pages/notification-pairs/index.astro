@@ -1,0 +1,30 @@
+---
+import "../../styles/slot-mix.css";
+import { caseCatalog } from "../../scripts/notification-case-catalog.mjs";
+import { CRITERION_LABELS } from "../../scripts/notification-pair-criteria.mjs";
+import { pairedMatrix } from "../../scripts/notification-pair-matrix.mjs";
+import { PAIR_REVIEWS } from "../../scripts/notification-pair-key.mjs";
+
+const data = import.meta.glob("../../data/notification-cases/*.json", { eager: true, import: "default" });
+const reviews = pairedMatrix(caseCatalog(Object.values(data)));
+const labels = CRITERION_LABELS as Record<string, string>;
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paired notification review | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href="../notification-cases/">Back to the individual cases</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Compare the same six conditions.</h1>
+<p>Each row pairs the same conditions under two policies. Matching totals do not establish matching conditions.</p></header>
+<section class="panel" aria-labelledby="review-heading"><h2 id="review-heading">Paired outcomes</h2>
+<p><a href="./paired-report.json">Download the reconciled report</a></p>
+<table><thead><tr><th scope="col">Policies and criterion</th><th scope="col">Both</th><th scope="col">Left only</th><th scope="col">Right only</th><th scope="col">Neither</th></tr></thead>
+<tbody>{PAIR_REVIEWS.map(({ left, right, pair, criterion }, index) => {
+  const summary = reviews[index].summary;
+  return <tr><th scope="row"><a href={"./" + pair + "/" + criterion + "/"}>
+    {left} vs. {right}: {labels[criterion]}
+  </a></th><td>{summary.both}</td><td>{summary.left_only.length}</td>
+  <td>{summary.right_only.length}</td><td>{summary.neither}</td></tr>;
+})}</tbody></table></section>
+<footer>These are paired summaries of existing synthetic cases, not new trials or empirical privacy estimates.</footer>
+</main></body></html>
