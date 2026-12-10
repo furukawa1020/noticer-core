@@ -1,0 +1,10 @@
+{
+  "policy": "public-window",
+  "trial": "late-pressure",
+  "equal": true,
+  "done": [
+    true,
+    true
+  ],
+  "differences": 0
+}
