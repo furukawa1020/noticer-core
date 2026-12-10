@@ -1,0 +1,10 @@
+{
+  "policy": "reserve-0",
+  "trial": "healthy",
+  "equal": true,
+  "done": [
+    true,
+    true
+  ],
+  "differences": 0
+}
