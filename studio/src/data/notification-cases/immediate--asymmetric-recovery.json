@@ -1,0 +1,10 @@
+{
+  "policy": "immediate",
+  "trial": "asymmetric-recovery",
+  "equal": false,
+  "done": [
+    true,
+    true
+  ],
+  "differences": 2
+}
