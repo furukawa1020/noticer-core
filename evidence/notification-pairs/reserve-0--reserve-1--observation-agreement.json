@@ -1,0 +1,13 @@
+{
+    "left":  "reserve-0",
+    "right":  "reserve-1",
+    "criterion":  "observation-agreement",
+    "both":  6,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+
+                   ],
+    "neither":  0
+}
