@@ -1,0 +1,15 @@
+{
+    "left":  "reserve-0",
+    "right":  "reserve-2",
+    "criterion":  "both-on-time",
+    "both":  3,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+                       "end-unavailable",
+                       "late-pressure",
+                       "asymmetric-recovery"
+                   ],
+    "neither":  0
+}
