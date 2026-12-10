@@ -1,0 +1,14 @@
+{
+    "left":  "reserve-0",
+    "right":  "reserve-1",
+    "criterion":  "joint-pass",
+    "both":  3,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+                       "end-unavailable",
+                       "asymmetric-recovery"
+                   ],
+    "neither":  1
+}
