@@ -1,0 +1,29 @@
+---
+import "../../styles/slot-mix.css";
+import { caseCatalog } from "../../scripts/notification-case-catalog.mjs";
+import { displayCase } from "../../scripts/notification-case-view.mjs";
+
+type Entry = { policy: string; trial: string; key: string; equal: boolean; done: boolean[] };
+const entries = import.meta.glob("../../data/notification-cases/*.json", { eager: true, import: "default" });
+const rows = caseCatalog(Object.values(entries)) as Entry[];
+const equal = rows.filter((row) => row.equal).length;
+const both = rows.filter((row) => row.done.every(Boolean)).length;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>All notification comparisons | QuotientForge Studio</title></head>
+<body><main class="slot-mix">
+<nav><a href={`${base}notification-review/`}>Return to the receipt inspector</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Every registered case.</h1>
+<p>Five policies and six fault cases. Missing deliveries remain in the comparison.</p></header>
+<section class="panel"><h2>Complete comparison grid</h2>
+<p>{equal}/30 comparisons have equal observations; {both}/30 complete all authorized deliveries in both worlds.</p>
+<p><a href="./case-index.json">Download the index and per-case digests</a></p>
+<table><thead><tr><th scope="col">Case</th><th scope="col">Observed records</th><th scope="col">Complete worlds</th></tr></thead>
+<tbody>{rows.map((row) => {
+  const show = displayCase(row);
+  return <tr><th scope="row"><a href={`./${row.key}/`}>{show.title}</a></th><td>{show.equality}</td><td>{show.complete} / 2</td></tr>;
+})}</tbody></table>
+</section>
+<footer>These are pre-registered synthetic fixtures, not new trials or production incidents.</footer>
+</main></body></html>

@@ -1,0 +1,37 @@
+---
+import "../../../styles/slot-mix.css";
+import { caseCatalog } from "../../../scripts/notification-case-catalog.mjs";
+import { displayCase } from "../../../scripts/notification-case-view.mjs";
+
+type Registered = { policy: string; trial: string; equal: boolean; done: boolean[]; differences: number; key: string };
+
+export function getStaticPaths() {
+  const entries = import.meta.glob("../../../data/notification-cases/*.json", {
+    eager: true, import: "default",
+  });
+  const rows = caseCatalog(Object.values(entries)) as Registered[];
+  return rows.map((row) => ({ params: { policy: row.policy, trial: row.trial }, props: { row } }));
+}
+
+const { row } = Astro.props as { row: Registered };
+const display = displayCase(row);
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{display.title} | Synthetic notification evidence</title></head>
+<body><main class="slot-mix" data-case={row.key}>
+<nav><a href={`${base}notification-cases/`}>All 30 registered comparisons</a></nav>
+<header><p class="tag">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>{display.title}</h1>
+<p>One registered comparison of earlier and later private readiness. Both worlds use the same public fault case.</p></header>
+<section class="panel"><h2>Observation versus delivery</h2>
+<dl>
+<dt>Recorded traces</dt><dd>{display.equality}</dd>
+<dt>Receivers whose observations differ</dt><dd>{row.differences} / 2</dd>
+<dt>Earlier readiness</dt><dd>{row.done[0] ? "Both recipients completed" : "At least one recipient did not complete"}</dd>
+<dt>Later readiness</dt><dd>{row.done[1] ? "Both recipients completed" : "At least one recipient did not complete"}</dd>
+</dl>
+<p><a href={`${base}notification-review/?${display.search}`}>Open the paired receipt timeline</a></p>
+<p><a href="./observation.json">Download the scoped observation</a></p>
+</section>
+<footer>Receipt equality is not a delivery guarantee. Logical slots are not real-time network measurements.</footer>
+</main></body></html>
