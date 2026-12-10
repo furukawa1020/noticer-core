@@ -157,6 +157,14 @@ jobs:
           if grep -q 'notification-review/' studio/dist/notification-evidence/index.html; then
             node studio/scripts/check-notification-review-links.mjs studio/dist
           fi
+      - name: Build and audit all registered notification case downloads
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-cases/index.html ]; then
+            node --test studio/src/scripts/notification-case-catalog.test.mjs
+            node studio/scripts/build-notification-cases.mjs studio/dist
+            node studio/scripts/check-notification-cases.mjs studio/dist
+          fi
       - name: Check public routes and evidence labels
         run: |
           node --test scripts/check-public-routes.test.mjs
