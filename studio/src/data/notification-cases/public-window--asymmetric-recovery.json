@@ -1,0 +1,10 @@
+{
+  "policy": "public-window",
+  "trial": "asymmetric-recovery",
+  "equal": true,
+  "done": [
+    true,
+    true
+  ],
+  "differences": 0
+}
