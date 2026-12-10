@@ -1,0 +1,13 @@
+{
+    "left":  "immediate",
+    "right":  "reserve-1",
+    "criterion":  "both-on-time",
+    "both":  5,
+    "left_only":  [
+                      "late-pressure"
+                  ],
+    "right_only":  [
+
+                   ],
+    "neither":  0
+}
