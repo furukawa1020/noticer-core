@@ -1,0 +1,18 @@
+{
+    "left":  "immediate",
+    "right":  "reserve-2",
+    "criterion":  "observation-agreement",
+    "both":  0,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+                       "healthy",
+                       "early-unavailable",
+                       "end-unavailable",
+                       "late-pressure",
+                       "unconfirmed-store",
+                       "asymmetric-recovery"
+                   ],
+    "neither":  0
+}
