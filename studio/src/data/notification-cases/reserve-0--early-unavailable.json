@@ -1,0 +1,10 @@
+{
+  "policy": "reserve-0",
+  "trial": "early-unavailable",
+  "equal": true,
+  "done": [
+    true,
+    true
+  ],
+  "differences": 0
+}
