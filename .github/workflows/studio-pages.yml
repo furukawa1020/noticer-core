@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "studio/**"
+      - "evidence/notification-pairs/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -164,6 +165,14 @@ jobs:
             node --test studio/src/scripts/notification-case-catalog.test.mjs
             node studio/scripts/build-notification-cases.mjs studio/dist
             node studio/scripts/check-notification-cases.mjs studio/dist
+          fi
+      - name: Reconcile and audit the paired notification report
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-pairs/index.html ]; then
+            node --test studio/src/scripts/notification-pair-matrix.test.mjs
+            node studio/scripts/build-notification-pairs.mjs studio/dist
+            node studio/scripts/check-notification-pairs.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
