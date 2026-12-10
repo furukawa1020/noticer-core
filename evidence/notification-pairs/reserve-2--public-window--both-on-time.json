@@ -1,0 +1,13 @@
+{
+    "left":  "reserve-2",
+    "right":  "public-window",
+    "criterion":  "both-on-time",
+    "both":  6,
+    "left_only":  [
+
+                  ],
+    "right_only":  [
+
+                   ],
+    "neither":  0
+}
