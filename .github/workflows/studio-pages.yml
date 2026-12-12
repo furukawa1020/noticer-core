@@ -6,6 +6,7 @@ on:
     paths:
       - "studio/**"
       - "evidence/notification-pairs/**"
+      - "evidence/notification-pair-audit/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -173,6 +174,13 @@ jobs:
             node --test studio/src/scripts/notification-pair-matrix.test.mjs
             node studio/scripts/build-notification-pairs.mjs studio/dist
             node studio/scripts/check-notification-pairs.mjs studio/dist
+          fi
+      - name: Check the paired report against registered release mismatches
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-pair-validation/index.html ]; then
+            node --test studio/src/scripts/notification-pair-audit.test.mjs
+            node studio/scripts/run-notification-pair-audit.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
