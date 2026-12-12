@@ -4,6 +4,10 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "notification-pair-validation/index.html",
+    markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Paired report release checks", "audit.json"],
+  },
+  {
     file: "notification-pairs/index.html",
     markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Paired outcomes", "paired-report.json"],
   },

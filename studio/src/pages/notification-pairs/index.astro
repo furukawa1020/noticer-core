@@ -18,6 +18,7 @@ const labels = CRITERION_LABELS as Record<string, string>;
 <p>Each row pairs the same conditions under two policies. Matching totals do not establish matching conditions.</p></header>
 <section class="panel" aria-labelledby="review-heading"><h2 id="review-heading">Paired outcomes</h2>
 <p><a href="./paired-report.json">Download the reconciled report</a></p>
+<p><a href="../notification-pair-validation/">See how the report is checked before release</a></p>
 <table><thead><tr><th scope="col">Policies and criterion</th><th scope="col">Both</th><th scope="col">Left only</th><th scope="col">Right only</th><th scope="col">Neither</th></tr></thead>
 <tbody>{PAIR_REVIEWS.map(({ left, right, pair, criterion }, index) => {
   const summary = reviews[index].summary;
