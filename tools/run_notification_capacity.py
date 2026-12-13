@@ -37,7 +37,8 @@ def main() -> None:
         "schema": "local-notification-reservation.v1", "synthetic_inputs": True,
         "grid": comparison(), "example": {"jobs": [asdict(job) for job in jobs], "lanes": runtime},
     }
-    args.output.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(data, sort_keys=True, indent=2) + "\n",
+                           encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
