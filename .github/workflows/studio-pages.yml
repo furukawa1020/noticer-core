@@ -7,6 +7,7 @@ on:
       - "studio/**"
       - "evidence/notification-pairs/**"
       - "evidence/notification-pair-audit/**"
+      - "evidence/notification-capsule/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -181,6 +182,15 @@ jobs:
           if [ -f studio/dist/notification-pair-validation/index.html ]; then
             node --test studio/src/scripts/notification-pair-audit.test.mjs
             node studio/scripts/run-notification-pair-audit.mjs studio/dist
+          fi
+      - name: Build and independently verify the offline evidence capsule
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-capsule/index.html ]; then
+            python -m unittest discover -s tests -p test_notification_capsule.py
+            node studio/scripts/build-notification-capsule.mjs studio/dist
+            python studio/dist/notification-capsule/check-notification-capsule.py studio/dist/notification-capsule/capsule.json
+            node studio/scripts/check-notification-capsule-links.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
