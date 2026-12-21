@@ -4,6 +4,10 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "notification-trace-ledger/index.html",
+    markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "First observations and missing receipts", "ledger.tsv"],
+  },
+  {
     file: "notification-capsule/index.html",
     markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Offline evidence capsule", "check-notification-capsule.py"],
   },
