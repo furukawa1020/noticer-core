@@ -8,6 +8,7 @@ on:
       - "evidence/notification-pairs/**"
       - "evidence/notification-pair-audit/**"
       - "evidence/notification-capsule/**"
+      - "evidence/notification-trace-ledger/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -191,6 +192,15 @@ jobs:
             node studio/scripts/build-notification-capsule.mjs studio/dist
             python studio/dist/notification-capsule/check-notification-capsule.py studio/dist/notification-capsule/capsule.json
             node studio/scripts/check-notification-capsule-links.mjs studio/dist
+          fi
+      - name: Recompute the first differences and missing receipts ledger
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-trace-ledger/index.html ]; then
+            node --test studio/src/scripts/notification-trace-ledger.test.mjs
+            node studio/scripts/build-notification-trace-ledger.mjs studio/dist
+            python tools/check-notification-trace-ledger.py studio/dist
+            node studio/scripts/check-notification-trace-ledger-links.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
