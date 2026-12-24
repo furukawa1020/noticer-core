@@ -1,0 +1,29 @@
+.trace-deck { --ink: #1c261e; --paper: #f7f1de; --edge: #606655; --fire: #9d351f; --moss: #315d41;
+  color: var(--ink); background: repeating-linear-gradient(135deg, #ebe8d861 0 1px, transparent 1px 14px), var(--paper);
+  min-height: 100vh; margin: 0; font-family: Georgia, serif; }
+.trace-deck main { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; padding: 1.5rem 0 3rem; }
+.trace-deck h1 { margin: .3rem 0; font-size: clamp(2.5rem, 7vw, 5.8rem); line-height: .94; letter-spacing: -.06em; }
+.trace-deck header { padding: 1.6rem 0; border-bottom: 2px solid var(--ink); }
+.trace-deck h2 { font-size: 1.3rem; margin: .2rem 0 .6rem; }
+.trace-deck p { max-width: 58ch; }
+.trace-deck a { color: var(--moss); }
+.trace-deck .label, .trace-deck button, .trace-deck input, .trace-deck select, .trace-deck output, .trace-deck td {
+  font-family: "Cascadia Mono", "Lucida Console", monospace; }
+.trace-deck .switchboard, .trace-deck .transport { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .7rem 0; }
+.trace-deck button, .trace-deck select { border: 1px solid var(--edge); background: #fff9eb; color: var(--ink); padding: .6rem; max-width: 100%; }
+.trace-deck button:enabled:hover, .trace-deck button[aria-pressed="true"] { color: white; background: var(--moss); }
+.trace-deck :focus-visible { outline: 3px solid var(--fire); outline-offset: 3px; }
+.trace-deck .transport input { flex: 1 1 12rem; accent-color: var(--moss); }
+.trace-deck .board { overflow-x: auto; background: #fff9eb; border: 1px solid var(--edge); padding: .75rem; }
+.trace-deck table { width: 100%; min-width: 30rem; border-collapse: collapse; }
+.trace-deck caption { text-align: left; padding: .4rem 0; }
+.trace-deck td, .trace-deck th { border: 1px solid #77786975; padding: .45rem; text-align: center; white-space: nowrap; }
+.trace-deck th[scope="row"] { text-align: left; color: var(--ink); }
+.trace-deck [data-current="true"] { outline: 2px solid var(--moss); outline-offset: -2px; background: #e2ead4; }
+.trace-deck [data-focus="true"] { box-shadow: inset 0 -3px 0 var(--fire); }
+.trace-deck footer { margin-top: 1.25rem; border-top: 1px solid var(--ink); }
+.trace-deck .contrast { color: var(--fire); }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-deck header { animation: trace-reveal .45s ease both; }
+  @keyframes trace-reveal { from { opacity: 0; transform: translateY(5px); } }
+}
