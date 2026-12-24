@@ -1,0 +1,40 @@
+---
+import "../../styles/notification-playback.css";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Receipt replay | QuotientForge Studio</title></head>
+<body class="trace-deck">
+<main id="playback" data-playback="./playback.json">
+<nav aria-label="Evidence navigation"><a href="../notification-trace-ledger/">Back to the verified ledger</a></nav>
+<header><p class="label">SYNTHETIC INPUTS / LOCAL HTTP / 30 CASES</p>
+<h1>Same trace.<br />Not always delivered.</h1>
+<p>Run the early and late worlds side by side. Follow the first difference, or find a missing receipt hiding in a matched trace.</p>
+</header>
+<section aria-label="Choose a case"><div class="switchboard">
+<button type="button" data-mode="divergence" disabled>Spot the difference</button>
+<button type="button" data-mode="missing" disabled>Find the missing receipt</button>
+<button type="button" data-mode="equal" disabled>Compare a complete case</button>
+</div><label for="case">Registered case</label> <select id="case" disabled></select></section>
+<section aria-label="Replay" aria-describedby="summary">
+<p id="flag" class="label">RECEIPT REPLAY</p>
+<p id="summary" role="status">Loading verified synthetic observations.</p>
+<div class="transport"><button id="prev" type="button" disabled>Back one</button>
+<button id="play" type="button" disabled aria-pressed="false">Play</button>
+<button id="next" type="button" disabled>Next slot</button>
+<button id="focus" type="button" disabled>Jump to evidence</button>
+<label for="slot">Slot</label><input id="slot" type="range" min="0" max="1" value="0" disabled />
+<output id="cursor" for="slot">Slot 0</output></div>
+<div class="board" tabindex="0" aria-label="Scrollable receipt table"><table id="timeline">
+<caption>Receipt lanes appear after loading</caption><tbody><tr><td>Waiting for evidence</td></tr></tbody></table></div>
+<p><a id="original" href="../notification-cases/">Open original observation</a></p>
+</section>
+<footer><p>Existing synthetic observations only. The replay clock is a logical slot, not measured latency.</p>
+<a href="../notification-trace-ledger/">Open verified ledger</a></footer>
+</main>
+<script>
+  import { mountPlayback } from "../../scripts/notification-playback-ui.mjs";
+  const root = document.querySelector("#playback");
+  if (root) void mountPlayback(root);
+</script>
+</body></html>
