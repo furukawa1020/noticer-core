@@ -9,6 +9,7 @@ on:
       - "evidence/notification-pair-audit/**"
       - "evidence/notification-capsule/**"
       - "evidence/notification-trace-ledger/**"
+      - "evidence/notification-playback/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -201,6 +202,13 @@ jobs:
             node studio/scripts/build-notification-trace-ledger.mjs studio/dist
             python tools/check-notification-trace-ledger.py studio/dist
             node studio/scripts/check-notification-trace-ledger-links.mjs studio/dist
+          fi
+      - name: Verify side-by-side playback against the published observations
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-playback/index.html ]; then
+            node --test studio/src/scripts/notification-playback.test.mjs
+            node studio/scripts/build-notification-playback.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
