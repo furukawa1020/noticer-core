@@ -1,0 +1,36 @@
+---
+import "../../styles/notification-challenge.css";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Receipt detective | QuotientForge Studio</title></head>
+<body class="receipt-challenge">
+<main id="challenge" data-challenge="./challenge.json" data-playback="../notification-playback/playback.json">
+<nav aria-label="Evidence navigation"><a href="../notification-playback/">Back to matched-world playback</a></nav>
+<header><p class="stamp">SYNTHETIC INPUTS / LOCAL HTTP</p>
+<h1>Receipt Detective</h1>
+<p>Two worlds. One unfinished record. Predict the ending before you open the evidence.</p></header>
+<section class="envelope" aria-labelledby="key">
+<p id="progress" class="progress">30 dossiers</p><h2 id="key" tabindex="-1">Opening dossier</h2>
+<p id="slot">Waiting for the verified observations</p>
+<div class="receipt-scroll"><table>
+<caption>Two-world observations</caption><thead><tr>
+<th scope="col">World / receiver</th><th scope="col">Visible events</th><th scope="col">Final receipt</th>
+</tr></thead><tbody id="lanes"></tbody></table></div>
+<div class="actions" aria-label="Choose an outcome">
+<button type="button" data-answer="divergence" disabled>Observations differ</button>
+<button type="button" data-answer="missing" disabled>Same, but missing</button>
+<button type="button" data-answer="equal" disabled>Same and complete</button>
+</div><p id="verdict" role="status" tabindex="-1">Loading verified synthetic cases.</p>
+<div class="actions"><button id="hint" type="button" disabled>Reveal next slot</button>
+<button id="next" type="button" disabled>Next dossier</button>
+<a id="evidence" hidden href="../notification-playback/">Open the original evidence</a></div>
+</section>
+<footer><p>Existing synthetic observations only. Logical slots are not elapsed time. Your score stays in this page.</p></footer>
+</main>
+<script>
+  import { mountChallenge } from "../../scripts/notification-challenge-ui.mjs";
+  const root = document.querySelector("#challenge");
+  if (root) void mountChallenge(root);
+</script>
+</body></html>

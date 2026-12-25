@@ -4,6 +4,10 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "notification-challenge/index.html",
+    markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Receipt Detective", "challenge.json"],
+  },
+  {
     file: "notification-playback/index.html",
     markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Not always delivered", "playback.json"],
   },
