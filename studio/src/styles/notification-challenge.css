@@ -1,0 +1,26 @@
+.receipt-challenge { --dark: #17272c; --paper: #fff4d9; --ocean: #0b5964; --brick: #9a3827;
+  margin: 0; background: repeating-linear-gradient(0deg,#28404930 0 1px,transparent 1px 13px),#17272c;
+  color: var(--paper); min-height: 100vh; font-family: "Trebuchet MS", sans-serif; }
+.receipt-challenge main { width: min(1020px, calc(100% - 2rem)); margin: auto; padding: 1.3rem 0 3rem; }
+.receipt-challenge h1 { margin: .25rem 0; font: bold clamp(2.4rem,7vw,5rem)/.96 Georgia, serif; letter-spacing: -.04em; }
+.receipt-challenge h2 { margin: .2rem 0 .6rem; }
+.receipt-challenge a { color: #ccebe1; }
+.receipt-challenge a:focus-visible, .receipt-challenge button:focus-visible { outline: 3px solid #eebd62; outline-offset: 3px; }
+.receipt-challenge .stamp, .receipt-challenge .progress, .receipt-challenge td { font-family: "Cascadia Mono", monospace; }
+.receipt-challenge header { margin: 1.2rem 0; padding: .9rem 0; border-bottom: 1px solid #eebd62; }
+.receipt-challenge p { max-width: 64ch; }
+.receipt-challenge .envelope { color: var(--dark); background: var(--paper); padding: clamp(.8rem,3vw,1.6rem); border-top: 6px solid #eebd62; }
+.receipt-challenge .envelope a { color: var(--ocean); }
+.receipt-challenge .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; margin: .9rem 0; }
+.receipt-challenge button { padding: .65rem .75rem; color: var(--dark); background: #fffbea; border: 1px solid var(--ocean); font: inherit; }
+.receipt-challenge button:enabled:hover { background: var(--ocean); color: white; }
+.receipt-challenge button[data-correct="true"] { background: var(--ocean); color: white; font-weight: bold; }
+.receipt-challenge button[data-wrong="true"] { color: white; background: var(--brick); }
+.receipt-challenge .receipt-scroll { overflow: auto; }
+.receipt-challenge table { border-collapse: collapse; width: 100%; }
+.receipt-challenge caption { text-align: left; padding: .2rem 0; }
+.receipt-challenge th, .receipt-challenge td { border-bottom: 1px solid #34494c66; text-align: left; padding: .42rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-challenge .envelope { animation: envelope-open .35s ease-out both; }
+  @keyframes envelope-open { from { opacity: .35; transform: translateY(6px); } }
+}
