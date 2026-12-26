@@ -1,0 +1,35 @@
+---
+import "../../styles/notification-policy-compare.css";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Policy Switchboard | QuotientForge Studio</title></head>
+<body class="policy-lab"><main id="policy-compare" data-comparisons="./comparisons.json" data-playback="../notification-playback/playback.json">
+<nav aria-label="Evidence navigation"><a href="../notification-challenge/">Back to Receipt Detective</a> / <a href="../notification-playback/">Original playback</a></nav>
+<header><p class="stamp">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Policy Switchboard</h1>
+<p>Hold the fault constant. Switch the delivery policy. Watch observation matching and delivery move independently.</p></header>
+<section aria-label="Choose comparison">
+<div class="controls"><button type="button" data-preset="missing" disabled>Match, but lose receipts</button>
+<button type="button" data-preset="complete" disabled>Match and deliver all</button></div>
+<div class="controls"><label for="trial">Fault</label><select id="trial" disabled></select>
+<label for="left">A</label><select id="left" disabled></select><label for="right">B</label><select id="right" disabled></select></div>
+<div class="controls"><label for="slot">Shared logical slot</label>
+<input id="slot" type="range" min="0" max="1" value="0" disabled /><output id="slot-label" for="slot">Slot S0</output></div>
+<p id="verdict" class="result" role="status">Loading checked comparisons.</p></section>
+<section aria-label="Recorded policies" class="comparison">
+{["a", "b"].map((side) => <article>
+  <p class="stamp">POLICY {side.toUpperCase()}</p><h2 id={side + "-name"}>Waiting for evidence</h2>
+  <p><strong id={side + "-observation"}>Loading</strong> / <span id={side + "-receipts"}>Loading</span></p>
+  <table><thead><tr><th scope="col">World / receiver</th><th scope="col">Visible events</th><th scope="col">Final receipt</th></tr></thead>
+  <tbody id={side + "-events"}></tbody></table>
+  <p><a id={side + "-source"} href="../notification-playback/">Open original replay</a></p>
+</article>)}
+</section>
+<footer><p>Existing synthetic recordings only. The switchboard changes what you compare, not what the recordings contain.</p></footer>
+</main>
+<script>
+  import { mountPolicyCompare } from "../../scripts/notification-policy-compare-ui.mjs";
+  const root = document.querySelector("#policy-compare");
+  if (root) void mountPolicyCompare(root);
+</script>
+</body></html>
