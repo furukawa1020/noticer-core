@@ -11,6 +11,7 @@ on:
       - "evidence/notification-trace-ledger/**"
       - "evidence/notification-playback/**"
       - "evidence/notification-challenge/**"
+      - "evidence/notification-policy-compare/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -217,6 +218,13 @@ jobs:
           if [ -f studio/dist/notification-challenge/index.html ]; then
             node --test studio/src/scripts/notification-challenge.test.mjs
             node studio/scripts/build-notification-challenge.mjs studio/dist
+          fi
+      - name: Verify same-fault policy comparisons against the existing playback
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-policy-compare/index.html ]; then
+            node --test studio/src/scripts/notification-policy-compare.test.mjs
+            node studio/scripts/build-notification-policy-compare.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
