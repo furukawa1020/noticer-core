@@ -1,0 +1,25 @@
+.policy-lab { --paper: #f9f1df; --ink: #172824; --leaf: #165043; --acid: #e9d874; --muted: #c4cab9;
+  color: var(--ink); margin: 0; min-height: 100vh; font-family: Georgia, serif;
+  background: repeating-linear-gradient(135deg,#808f7423 0 1px,transparent 1px 15px), var(--paper); }
+.policy-lab main { width: min(1050px, calc(100% - 2rem)); margin: auto; padding: 1.3rem 0 4rem; }
+.policy-lab a { color: var(--leaf); }
+.policy-lab h1 { font-size: clamp(2.4rem,6vw,5rem); letter-spacing: -.05em; line-height: .95; margin: .3rem 0; }
+.policy-lab header { padding: 1rem 0; border-bottom: 2px solid var(--leaf); }
+.policy-lab header p, .policy-lab footer { max-width: 64ch; }
+.policy-lab .stamp, .policy-lab button, .policy-lab select, .policy-lab output, .policy-lab td { font-family: "Cascadia Mono", monospace; }
+.policy-lab .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; padding: .45rem 0; }
+.policy-lab select, .policy-lab button { padding: .5rem; color: var(--ink); background: #fff9e8; border: 1px solid var(--leaf); }
+.policy-lab button:hover:not(:disabled) { background: var(--leaf); color: white; }
+.policy-lab :focus-visible { outline: 3px solid #974326; outline-offset: 3px; }
+.policy-lab .comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+.policy-lab article { background: #fff9e8; border: 1px solid var(--leaf); padding: .8rem; min-width: 0; }
+.policy-lab article h2 { margin: 0; font-size: 1.4rem; overflow-wrap: anywhere; }
+.policy-lab table { width: 100%; border-collapse: collapse; }
+.policy-lab th, .policy-lab td { padding: .4rem; border-top: 1px solid var(--muted); text-align: left; font-size: .9rem; }
+.policy-lab td { overflow-wrap: anywhere; }
+.policy-lab .result { background: var(--acid); border: 1px solid var(--leaf); padding: .6rem; }
+@media (max-width: 720px) { .policy-lab .comparison { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .policy-lab article { animation: policy-in .3s ease-out both; }
+  @keyframes policy-in { from { opacity: .4; transform: translateY(4px); } }
+}
