@@ -1,0 +1,28 @@
+.policy-atlas {
+  --page: #f7efd9; --ink: #162820; --leaf: #20614a; --sun: #f4df84; --line: #858977;
+  margin: 0; min-height: 100vh; font-family: Georgia, serif; color: var(--ink);
+  background: repeating-linear-gradient(115deg,#68632913 0 1px,transparent 1px 13px), var(--page); }
+.policy-atlas main { width: min(1080px,calc(100% - 2rem)); margin: auto; padding: 1.4rem 0 3rem; }
+.policy-atlas a { color: var(--leaf); overflow-wrap: anywhere; }
+.policy-atlas header { border-bottom: 2px solid var(--leaf); padding: .9rem 0; }
+.policy-atlas h1 { font-size: clamp(2.8rem,7vw,5.4rem); line-height: .94; letter-spacing: -.045em; margin: .35rem 0; }
+.policy-atlas header p, .policy-atlas footer { max-width: 68ch; }
+.policy-atlas .stamp, .policy-atlas button, .policy-atlas select, .policy-atlas dd { font-family: "Cascadia Mono", monospace; }
+.policy-atlas .switchbar { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; padding: .65rem 0; }
+.policy-atlas select, .policy-atlas button {
+  border: 1px solid var(--leaf); padding: .52rem; color: var(--ink); background: #fff9e5; }
+.policy-atlas button[aria-pressed="true"] { background: var(--leaf); color: white; }
+.policy-atlas :focus-visible { outline: 3px solid #8c400f; outline-offset: 3px; }
+.policy-atlas .notice { background: var(--sun); border: 1px solid var(--line); padding: .65rem; }
+.policy-atlas .cards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; margin: 1rem 0; }
+.policy-atlas article { min-width: 0; background: #fff9e5; border: 1px solid var(--line); border-top-width: 5px; padding: .8rem; }
+.policy-atlas article[data-frontier="true"] { border-top-color: var(--leaf); }
+.policy-atlas article h2 { overflow-wrap: anywhere; margin: .2rem 0; }
+.policy-atlas article dt { border-top: 1px dashed #858977; padding-top: .35rem; }
+.policy-atlas article dd { margin: .25rem 0 .45rem; }
+@media (max-width: 730px) { .policy-atlas .cards { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 475px) { .policy-atlas .cards { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: no-preference) {
+  .policy-atlas header { animation: atlas-open .28s ease-out both; }
+  @keyframes atlas-open { from { opacity: .4; transform: translateY(4px); } }
+}
