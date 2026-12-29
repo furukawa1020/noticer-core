@@ -4,6 +4,10 @@ import { pathToFileURL } from "node:url";
 
 export const publicRoutes = Object.freeze([
   {
+    file: "notification-policy-atlas/index.html",
+    markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Policy Frontier", "atlas.json"],
+  },
+  {
     file: "notification-policy-compare/index.html",
     markers: ["SYNTHETIC INPUTS / LOCAL HTTP", "Policy Switchboard", "comparisons.json"],
   },
