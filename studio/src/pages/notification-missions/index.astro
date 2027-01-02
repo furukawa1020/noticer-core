@@ -1,0 +1,36 @@
+---
+import "../../styles/notification-missions.css";
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delivery Missions | QuotientForge Studio</title></head>
+<body class="mission-board"><main id="mission-board" data-missions="./missions.json"
+data-playback="../notification-playback/playback.json" data-atlas="../notification-policy-atlas/atlas.json">
+<nav aria-label="Evidence navigation"><a href="../notification-policy-atlas/">Back to Policy Frontier</a></nav>
+<header><p class="stamp">SYNTHETIC INPUTS / LOCAL HTTP</p><h1>Delivery Missions</h1>
+<p>Pick the rules. Find a policy that fits. If none fits, discover the smallest set of rules you would have to give up.</p></header>
+<section aria-label="Mission controls">
+<div class="switches"><label for="mission">Mission</label><select id="mission" disabled></select></div>
+<p id="brief" class="brief">Loading the replay scorecards.</p>
+<div class="switches" aria-label="Required goals">
+<button type="button" data-goal="1" aria-pressed="true" disabled>Match observations</button>
+<button type="button" data-goal="2" aria-pressed="true" disabled>All four receipts</button>
+<button type="button" data-goal="4" aria-pressed="true" disabled>Event budget</button>
+<button type="button" data-goal="8" aria-pressed="true" disabled>Logical deadline</button></div>
+<p id="status" role="status" tabindex="-1">Loading checked missions.</p>
+<ul id="repairs" aria-label="Smallest goal relaxations"></ul>
+</section>
+<div class="ledger" tabindex="0" aria-label="Scrollable evidence table"><table>
+<caption>Outcome of each policy on all four goals, including goals that are not required</caption>
+<thead><tr><th scope="col">Policy</th><th scope="col">Match</th><th scope="col">Receipts</th>
+<th scope="col">Events</th><th scope="col">Deadline</th><th scope="col">Evidence</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<footer><p>These are existing synthetic observations, not new traffic. A missing receipt can never satisfy the full delivery deadline.</p>
+<a href="./missions.json">Download the 30 checked mission records</a></footer>
+</main>
+<script>
+  import { mountMissions } from "../../scripts/notification-missions-ui.mjs";
+  const root = document.querySelector("#mission-board");
+  if (root) void mountMissions(root);
+</script>
+</body></html>
