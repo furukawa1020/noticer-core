@@ -13,6 +13,7 @@ on:
       - "evidence/notification-challenge/**"
       - "evidence/notification-policy-compare/**"
       - "evidence/notification-policy-atlas/**"
+      - "evidence/notification-missions/**"
       - "src/noticer_core/slot_mix_*.py"
       - "tools/*slot_mix_certificate.py"
       - "src/noticer_core/receipt_limit_*.py"
@@ -233,6 +234,13 @@ jobs:
           if [ -f studio/dist/notification-policy-atlas/index.html ]; then
             node --test studio/src/scripts/notification-policy-atlas.test.mjs
             node studio/scripts/build-notification-policy-atlas.mjs studio/dist
+          fi
+      - name: Verify four missions using the checked replay scorecards
+        working-directory: .
+        run: |
+          if [ -f studio/dist/notification-missions/index.html ]; then
+            node --test studio/src/scripts/notification-missions.test.mjs
+            node studio/scripts/build-notification-missions.mjs studio/dist
           fi
       - name: Check public routes and evidence labels
         run: |
